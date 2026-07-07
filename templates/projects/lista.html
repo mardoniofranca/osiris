@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Meus projetos{% endblock %}
+
+{% block content %}
+<h1>Meus projetos</h1>
+
+{% if projetos %}
+<ul class="lista-projetos">
+    {% for projeto in projetos %}
+    <li>
+        <a href="{% url 'projects:quadro' projeto.pk %}">{{ projeto.nome }}</a>
+        <span class="card-meta">{{ projeto.time.nome }}{% if projeto.prazo %} · prazo {{ projeto.prazo|date:"d/m/Y" }}{% endif %}</span>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>Você ainda não participa de nenhum time com projetos. Peça a um coordenador para te adicionar a um time.</p>
+{% endif %}
+{% endblock %}

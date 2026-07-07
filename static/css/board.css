@@ -1,0 +1,123 @@
+body {
+    font-family: system-ui, sans-serif;
+    margin: 0;
+    background: #f4f4f2;
+    color: #2c2c2a;
+}
+
+.topbar {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    padding: 12px 24px;
+    background: #ffffff;
+    border-bottom: 1px solid #d3d1c7;
+}
+
+main {
+    padding: 24px;
+}
+
+.quadro {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    overflow-x: auto;
+}
+
+.lista {
+    background: #ececE6;
+    border-radius: 8px;
+    padding: 12px;
+    min-width: 260px;
+    flex-shrink: 0;
+}
+
+.lista h2 {
+    font-size: 15px;
+    margin: 0 0 12px;
+}
+
+.cards {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 40px;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 6px;
+    padding: 10px 12px;
+    border: 1px solid #d3d1c7;
+    cursor: grab;
+}
+
+.card-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #5f5e5a;
+    margin-top: 6px;
+}
+
+.card.prioridade-urgente { border-left: 4px solid #e24b4a; }
+.card.prioridade-alta { border-left: 4px solid #ef9f27; }
+.card.prioridade-media { border-left: 4px solid #378add; }
+.card.prioridade-baixa { border-left: 4px solid #888780; }
+
+.lista-projetos {
+    list-style: none;
+    padding: 0;
+    max-width: 480px;
+}
+
+.lista-projetos li {
+    background: #ffffff;
+    border: 1px solid #d3d1c7;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.lista-projetos a {
+    font-weight: 500;
+    color: #185fa5;
+    text-decoration: none;
+}
+
+.login-box {
+    max-width: 320px;
+    margin: 48px auto;
+    background: #ffffff;
+    border: 1px solid #d3d1c7;
+    border-radius: 8px;
+    padding: 24px;
+}
+
+.login-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.login-box label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 14px;
+}
+
+.login-box input[type="text"],
+.login-box input[type="password"] {
+    padding: 8px;
+    border: 1px solid #d3d1c7;
+    border-radius: 4px;
+}
+
+.login-box .erro {
+    color: #a32d2d;
+}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ projeto.nome }} · Quadro{% endblock %}
+
+{% block content %}
+<h1>{{ projeto.nome }}</h1>
+
+<div class="quadro">
+    {% for lista in listas %}
+    <div class="lista" data-lista-id="{{ lista.id }}">
+        <h2>{{ lista.nome }}</h2>
+        <div class="cards" data-lista-id="{{ lista.id }}">
+            {% for tarefa in lista.tarefas.all %}
+            <div class="card prioridade-{{ tarefa.prioridade|lower }}" data-tarefa-id="{{ tarefa.id }}">
+                <strong>{{ tarefa.titulo }}</strong>
+                <div class="card-meta">
+                    <span>{{ tarefa.responsavel|default:"Sem responsável" }}</span>
+                    {% if tarefa.prazo %}<span>{{ tarefa.prazo|date:"d/m" }}</span>{% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<script src="{% static 'js/board.js' %}"></script>
+<script>
+    iniciarQuadro();
+</script>
+{% endblock %}
